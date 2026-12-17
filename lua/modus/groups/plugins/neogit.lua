@@ -1,0 +1,38 @@
+-- neogit
+-- Mirrors the magit / diff-mode / smerge faces from modus-themes.el.
+return function(c, opts)
+  return {
+    NeogitNormal = { fg = c.fg_main, bg = c.bg_popup },
+    NeogitBranch = { fg = c.accent_1, bold = true },
+    NeogitRemote = { fg = c.accent_0, bold = true },
+    NeogitHunkHeader = { fg = c.fg_main, bg = c.bg_inactive },
+    NeogitHunkHeaderHighlight = { fg = c.fg_main, bg = c.bg_active },
+    NeogitDiffContext = { bg = c.bg_diff_context },
+    NeogitDiffContextHighlight = { fg = c.fg_dim, bg = c.bg_diff_context },
+    NeogitDiffAdd = { fg = c.fg_added, bg = c.bg_added_faint },
+    NeogitDiffAddHighlight = { fg = c.fg_added, bg = c.bg_added },
+    NeogitDiffDelete = { fg = c.fg_removed, bg = c.bg_removed_faint },
+    NeogitDiffDeleteHighlight = { fg = c.fg_removed, bg = c.bg_removed },
+    NeogitDiffHeader = { fg = c.fg_main, bold = true },
+    NeogitDiffHeaderHighlight = { fg = c.fg_main, bg = c.bg_inactive, bold = true },
+    NeogitChangeAdded = { fg = c.fg_added_intense },
+    NeogitChangeModified = { fg = c.fg_changed_intense },
+    NeogitChangeDeleted = { fg = c.fg_removed_intense },
+    NeogitChangeRenamed = { fg = c.fg_added_intense },
+    NeogitChangeUpdated = { fg = c.fg_changed_intense },
+    NeogitChangeCopied = { fg = c.info },
+    NeogitChangeNewFile = { fg = c.fg_added_intense },
+    NeogitSectionHeader = { fg = c.fg_main, bold = true },
+    NeogitCommitMessageHeader = { fg = c.fg_main, bold = true },
+    NeogitCommitViewHeader = { fg = c.fg_main, bold = true },
+    NeogitTagName = { fg = c.accent_1 },
+    NeogitTagDistance = { fg = c.fg_dim },
+    NeogitFold = { fg = c.fg_dim },
+    NeogitUnmerged = { fg = c.err },
+    NeogitUnpulled = { fg = c.warning },
+    NeogitUnpushed = { fg = c.warning },
+    NeogitWinSeparator = { fg = c.border },
+    NeogitStatusHeader = { fg = c.fg_main, bold = true },
+    NeogitCursorLine = { bg = c.bg_completion },
+  }
+end

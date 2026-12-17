@@ -1,0 +1,40 @@
+-- diffview.nvim
+-- Diff panes use the modus diff-mode faces; status letters mirror the
+-- magit-diffstat foregrounds.
+return function(c, opts)
+  return {
+    DiffviewNormal = { fg = c.fg_main, bg = c.bg_popup },
+    DiffviewStatusLine = { fg = c.fg_mode_line_active, bg = c.bg_mode_line_active },
+    DiffviewStatusLineNC = { fg = c.fg_mode_line_inactive, bg = c.bg_mode_line_inactive },
+    DiffviewWinSeparator = { fg = c.border, bg = c.bg_popup },
+    DiffviewEndOfBuffer = { fg = c.bg_popup, bg = c.bg_popup },
+    DiffviewCursorLine = { bg = c.bg_hl_line },
+    DiffviewStatusAdded = { fg = c.fg_added_intense },
+    DiffviewStatusModified = { fg = c.fg_changed_intense },
+    DiffviewStatusRenamed = { fg = c.fg_added_intense },
+    DiffviewStatusCopied = { fg = c.info },
+    DiffviewStatusUntracked = { fg = c.fg_dim },
+    DiffviewStatusUnmerged = { fg = c.err },
+    DiffviewStatusUnknown = { fg = c.fg_dim },
+    DiffviewStatusDeleted = { fg = c.fg_removed_intense },
+    DiffviewStatusIgnored = { fg = c.fg_dim },
+    DiffviewFilePanelTitle = { fg = c.fg_main, bold = true },
+    DiffviewFilePanelCounter = { fg = c.fg_dim },
+    DiffviewFilePanelFileName = { fg = c.fg_main },
+    DiffviewFilePanelPath = { fg = c.fg_dim },
+    DiffviewFilePanelInsertions = { fg = c.fg_added_intense },
+    DiffviewFilePanelDeletions = { fg = c.fg_removed_intense },
+    DiffviewFilePanelRootPath = { fg = c.accent_0 },
+    DiffviewFilePanelSelected = { fg = c.fg_main, bg = c.bg_completion },
+    DiffviewFilePanelConflicts = { fg = c.err },
+    DiffviewFilePanelUntracked = { fg = c.fg_dim },
+    DiffviewReference = { fg = c.fg_dim },
+    DiffviewHash = { fg = c.accent_1 },
+    DiffviewReflogSelector = { fg = c.fg_dim },
+    DiffviewReflogHead = { fg = c.fg_main, bold = true },
+    DiffviewPrimary = { fg = c.fg_main },
+    DiffviewSecondary = { fg = c.fg_dim },
+    DiffviewDim1 = { fg = c.fg_dim },
+    DiffviewFolderName = { fg = c.accent_0 },
+  }
+end

@@ -1,0 +1,37 @@
+-- lazy.nvim
+-- UI mirrors the modus popup / button / link faces.
+return function(c, opts)
+  return {
+    LazyNormal = { fg = c.fg_main, bg = c.bg_popup },
+    LazyButton = { fg = c.fg_button_active, bg = c.bg_button_active },
+    LazyButtonActive = { fg = c.fg_main, bg = c.bg_completion, bold = true },
+    LazyComment = { fg = c.comment },
+    LazyCommit = { fg = c.accent_1 },
+    LazyCommitIssue = { fg = c.accent_1 },
+    LazyCommitScope = { fg = c.fg_dim },
+    LazyCommitType = { fg = c.keyword },
+    LazyDimmed = { fg = c.fg_dim },
+    LazyDir = { fg = c.accent_0 },
+    LazyH1 = { fg = c.name, bg = c.bg_popup, bold = true },
+    LazyH2 = { fg = c.name, bold = true },
+    LazyLocal = { fg = c.warning },
+    LazyNoCond = { fg = c.fg_dim },
+    LazyProgressDone = { fg = c.accent_0, bold = true },
+    LazyProgressTodo = { fg = c.border },
+    LazyProp = { fg = c.fg_dim },
+    LazyReasonCmd = { fg = c.accent_1 },
+    LazyReasonEvent = { fg = c.accent_1 },
+    LazyReasonFt = { fg = c.accent_1 },
+    LazyReasonImport = { fg = c.accent_1 },
+    LazyReasonKeys = { fg = c.accent_1 },
+    LazyReasonPlugin = { fg = c.accent_1 },
+    LazyReasonRuntime = { fg = c.accent_1 },
+    LazyReasonSource = { fg = c.accent_1 },
+    LazyReasonStart = { fg = c.accent_1 },
+    LazySpecial = { fg = c.info },
+    LazyTaskOutput = { fg = c.fg_main },
+    LazyUrl = { fg = c.fg_link, underline = true, sp = c.underline_link },
+    LazyValue = { fg = c.fg_main },
+    LazyBorder = { fg = c.border, bg = c.bg_popup },
+  }
+end
