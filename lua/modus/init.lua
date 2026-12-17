@@ -29,8 +29,7 @@ function M.load(variant)
     if ok then term.apply(c) end
   end
 
-  vim.g.colors_name = variant == "operandi" and "modus-operandi"
-    or ("modus-" .. variant:gsub("_", "-"))
+  vim.g.colors_name = "modus-" .. (variant:gsub("_", "-"))
   M.variant = variant
   M.colors = c
 end
