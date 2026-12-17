@@ -4,20 +4,14 @@
   "permission": {
     "edit": "allow",
     "webfetch": "allow",
+    "external_directory": "allow",
+    "doom_loop": "allow",
     "bash": {
-      "*": "ask",
-      "ls*": "allow",
-      "cat *": "allow",
-      "grep *": "allow",
-      "rg *": "allow",
-      "head *": "allow",
-      "tail *": "allow",
-      "wc *": "allow",
-      "curl -sL https://raw.githubusercontent.com/protesilaos/*": "allow",
-      "curl -s https://raw.githubusercontent.com/protesilaos/*": "allow",
-      "nvim --headless*": "allow",
-      "git status*": "allow",
-      "git diff*": "allow"
+      "*": "allow",
+      "git push*": "deny",
+      "rm -rf /*": "deny",
+      "rm -rf ~*": "deny",
+      "sudo *": "deny"
     }
   }
 }
