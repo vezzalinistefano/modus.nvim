@@ -11,6 +11,13 @@ Raw files: https://raw.githubusercontent.com/protesilaos/modus-themes/main/<file
 
 Do NOT invent colours. Every hex value comes from upstream.
 
+LOCAL COPIES ARE ALREADY DOWNLOADED in .upstream/ — read them there, do not curl.
+IMPORTANT (upstream v5): the per-variant *-theme.el files are thin wrappers.
+All palettes live in .upstream/modus-themes.el as
+`(defconst modus-themes-<variant>-palette (append '(...) modus-themes-common-palette-mappings))`
+and every variant ALSO gets `modus-themes-common-palette-mappings` (line ~597).
+Variant-specific entries win over common ones.
+
 ## Layout (do not edit files you do not own)
 - lua/modus/init.lua, config.lua, palette.lua, groups/init.lua, colors/*  — orchestrator owns
 - lua/modus/palettes/<variant>.lua                                         — worker `palettes`
