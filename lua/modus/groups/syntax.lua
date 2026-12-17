@@ -54,7 +54,7 @@ return function(c, opts)
   hl.Tag = { fg = c.keyword }
   hl.Delimiter = { fg = c.delimiter }
   hl.SpecialComment = styled({ fg = c.comment, italic = italic }, styles.comments)
-  hl.Debug = { fg = c.warning }                                        -- font-lock-warning-face
+  hl.Debug = { fg = c.warning, bold = bold }                           -- font-lock-warning-face
   hl.Underlined = { underline = true, sp = c.fg_dim }                  -- Emacs `underline'
   hl.Error = { fg = c.err, bold = bold }                               -- Emacs `error'
   hl.Todo = { fg = c.prose_todo, bold = bold, italic = italic }        -- hl-todo
@@ -94,7 +94,7 @@ return function(c, opts)
   hl.markdownId = { fg = c.fg_dim }
   hl.markdownIdDeclaration = { link = "markdownId" }
   hl.markdownTable = { fg = c.prose_table }
-  hl.markdownTableHead = { fg = c.prose_table, bold = true }
+  hl.markdownTableHead = { fg = c.prose_table, bold = bold }
   hl.markdownTableDelimiter = { fg = c.fg_dim }
   hl.markdownHtmlTag = { fg = c.fg_dim }
   hl.markdownHtmlComment = { link = "Comment" }
@@ -104,11 +104,11 @@ return function(c, opts)
   hl.diffAdded = { link = "Added" }
   hl.diffRemoved = { link = "Removed" }
   hl.diffChanged = { link = "Changed" }
-  hl.diffFile = { bold = true }                       -- diff-file-header
+  hl.diffFile = { bold = bold }                       -- diff-file-header (modus-themes-bold)
   hl.diffOldFile = { link = "diffFile" }
   hl.diffNewFile = { link = "diffFile" }
-  hl.diffIndexLine = { fg = c.preprocessor }
-  hl.diffLine = { fg = c.fg_dim, italic = italic }    -- diff-index / diff-function
+  hl.diffIndexLine = { italic = italic }              -- diff-index (modus-themes-slant)
+  hl.diffLine = { bold = bold, bg = c.bg_inactive }   -- diff-hunk-header
   hl.diffSubname = { fg = c.preprocessor }
   hl.diffComment = { link = "Comment" }
   hl.diffOnly = { fg = c.constant }
@@ -124,10 +124,10 @@ return function(c, opts)
   hl.gitcommitSummary = { fg = c.info, bold = true }  -- commit-summary heading
   hl.gitcommitFirstLine = { link = "gitcommitSummary" }
   hl.gitcommitComment = { link = "Comment" }
-  hl.gitcommitHeader = { link = "Comment" }
+  hl.gitcommitHeader = { fg = c.comment, bold = bold, italic = italic } -- git-commit-comment-heading
   hl.gitcommitNoChanges = { link = "gitcommitHeader" }
   hl.gitcommitOnBranch = { link = "gitcommitComment" }
-  hl.gitcommitBranch = { fg = c.accent_0 }
+  hl.gitcommitBranch = { fg = c.accent_0, italic = italic }             -- git-commit-comment-branch-local
   hl.gitcommitNoBranch = { link = "gitcommitBranch" }
   hl.gitcommitType = { fg = c.type }
   hl.gitcommitSelectedType = { link = "gitcommitType" }

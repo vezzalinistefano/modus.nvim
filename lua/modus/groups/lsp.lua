@@ -2,9 +2,8 @@
 --
 -- Emacs equivalents in modus-themes.el:
 --   eglot-highlight-symbol-face -> LspReference{Text,Read,Write,Target}
---   lsp-signature-posframe      -> LspSignatureActiveParameter
---   lsp-details-face            -> LspInlayHint / LspCodeLens
---   lsp-lens-mouse-face         -> LspCodeLens
+--   eldoc-highlight-function-argument -> LspSignatureActiveParameter
+--   lsp-details-face            -> LspInlayHint / LspCodeLens / LspCodeLensSeparator
 --
 -- Semantic tokens are linked onto the nvim-treesitter captures so that the
 -- same Modus semantics (keyword, type, string, ...) apply everywhere.
@@ -19,13 +18,14 @@ return function(c, opts)
   hl.LspReferenceWrite = { underline = true, sp = c.border }
   hl.LspReferenceTarget = { underline = true, sp = c.border }
 
-  -- Signature help: fg-active-argument / bg-active-argument
-  hl.LspSignatureActiveParameter = { fg = c.fg_active_argument, bg = c.bg_active_argument }
+  -- Signature help: eldoc-highlight-function-argument
+  -- (:inherit modus-themes-bold :background bg-active-argument :foreground fg-active-argument)
+  hl.LspSignatureActiveParameter = { fg = c.fg_active_argument, bg = c.bg_active_argument, bold = opts.bold_constructs }
 
   -- Inlay hints and code lens: lsp-details-face (:height 0.9 :foreground fg-dim)
-  hl.LspInlayHint = { fg = c.fg_dim, italic = opts.italic_constructs }
-  hl.LspCodeLens = { fg = c.fg_dim, italic = opts.italic_constructs }
-  hl.LspCodeLensSeparator = { fg = c.border }
+  hl.LspInlayHint = { fg = c.fg_dim }
+  hl.LspCodeLens = { fg = c.fg_dim }
+  hl.LspCodeLensSeparator = { fg = c.fg_dim }
 
   -- Semantic token types -------------------------------------------------
   local type_links = {

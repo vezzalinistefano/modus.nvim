@@ -1,10 +1,12 @@
 -- Diagnostic highlight groups (vim.diagnostic).
 --
 -- Emacs equivalents in modus-themes.el:
---   flymake-error / flycheck-error          -> Diagnostic{Error,UnderlineError,VirtualTextError}
+--   flymake-error / flycheck-error          -> Diagnostic{Error,UnderlineError}
 --   flymake-warning / flycheck-warning      -> Diagnostic{...Warn...}
 --   flymake-note / flycheck-info            -> Diagnostic{...Info,...Hint...}
---   flymake-*-fringe                        -> Diagnostic{Sign,...}Error/Warn/Info
+--   flymake-*-echo-at-eol                   -> DiagnosticVirtualText* (slant + border underline)
+--   flymake-*-fringe                        -> DiagnosticSign* (prominent bg/fg)
+--   flymake-*-echo                          -> DiagnosticFloating*
 --   eglot-diagnostic-tag-unnecessary-face   -> DiagnosticUnnecessary
 --
 -- Underlines use the dedicated underline-* palette colours with `undercurl',
@@ -12,20 +14,24 @@
 
 return function(c, opts)
   local hl = {}
+  local italic = opts.italic_constructs
 
-  -- Base groups ----------------------------------------------------------
+  -- Base groups (flymake-*-echo: foreground only) -------------------------
   hl.DiagnosticError = { fg = c.err }
   hl.DiagnosticWarn = { fg = c.warning }
   hl.DiagnosticInfo = { fg = c.info }
   hl.DiagnosticHint = { fg = c.info }
   hl.DiagnosticOk = { fg = c.info }
 
-  -- Virtual text ---------------------------------------------------------
-  hl.DiagnosticVirtualTextError = { fg = c.err }
-  hl.DiagnosticVirtualTextWarn = { fg = c.warning }
-  hl.DiagnosticVirtualTextInfo = { fg = c.info }
-  hl.DiagnosticVirtualTextHint = { fg = c.info }
-  hl.DiagnosticVirtualTextOk = { fg = c.info }
+  -- Virtual text: flymake-*-echo-at-eol (slant + border underline) -------
+  local function echo(fg)
+    return { fg = fg, italic = italic, underline = true, sp = c.border }
+  end
+  hl.DiagnosticVirtualTextError = echo(c.err)
+  hl.DiagnosticVirtualTextWarn = echo(c.warning)
+  hl.DiagnosticVirtualTextInfo = echo(c.info)
+  hl.DiagnosticVirtualTextHint = echo(c.info)
+  hl.DiagnosticVirtualTextOk = echo(c.info)
 
   -- Virtual lines --------------------------------------------------------
   hl.DiagnosticVirtualLinesError = { fg = c.err }
@@ -41,23 +47,24 @@ return function(c, opts)
   hl.DiagnosticUnderlineHint = { sp = c.underline_note, undercurl = true }
   hl.DiagnosticUnderlineOk = { sp = c.underline_note, undercurl = true }
 
-  -- Signs ----------------------------------------------------------------
-  hl.DiagnosticSignError = { fg = c.err }
-  hl.DiagnosticSignWarn = { fg = c.warning }
-  hl.DiagnosticSignInfo = { fg = c.info }
-  hl.DiagnosticSignHint = { fg = c.info }
-  hl.DiagnosticSignOk = { fg = c.info }
+  -- Signs: flymake-*-fringe / flycheck-fringe-* (prominent block) --------
+  hl.DiagnosticSignError = { fg = c.fg_prominent_err, bg = c.bg_prominent_err }
+  hl.DiagnosticSignWarn = { fg = c.fg_prominent_warning, bg = c.bg_prominent_warning }
+  hl.DiagnosticSignInfo = { fg = c.fg_prominent_note, bg = c.bg_prominent_note }
+  hl.DiagnosticSignHint = { fg = c.fg_prominent_note, bg = c.bg_prominent_note }
+  hl.DiagnosticSignOk = { fg = c.fg_prominent_note, bg = c.bg_prominent_note }
 
-  -- Floating windows -----------------------------------------------------
-  hl.DiagnosticFloatingError = { fg = c.err, bg = c.bg_popup }
-  hl.DiagnosticFloatingWarn = { fg = c.warning, bg = c.bg_popup }
-  hl.DiagnosticFloatingInfo = { fg = c.info, bg = c.bg_popup }
-  hl.DiagnosticFloatingHint = { fg = c.info, bg = c.bg_popup }
-  hl.DiagnosticFloatingOk = { fg = c.info, bg = c.bg_popup }
+  -- Floating windows: flymake-*-echo (foreground only; window bg is
+  -- NormalFloat) ---------------------------------------------------------
+  hl.DiagnosticFloatingError = { fg = c.err }
+  hl.DiagnosticFloatingWarn = { fg = c.warning }
+  hl.DiagnosticFloatingInfo = { fg = c.info }
+  hl.DiagnosticFloatingHint = { fg = c.info }
+  hl.DiagnosticFloatingOk = { fg = c.info }
 
   -- Deprecated / unnecessary ---------------------------------------------
   hl.DiagnosticDeprecated = { fg = c.fg_dim, strikethrough = true }
-  hl.DiagnosticUnnecessary = { fg = c.fg_dim, sp = c.underline_note, undercurl = true }
+  hl.DiagnosticUnnecessary = { sp = c.underline_note, undercurl = true }
 
   return hl
 end
