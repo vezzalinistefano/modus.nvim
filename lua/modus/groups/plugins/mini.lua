@@ -18,10 +18,10 @@ return function(c, opts)
     -- tabline
     MiniTablineCurrent = { fg = c.fg_main, bg = c.bg_tab_current, bold = true },
     MiniTablineVisible = { fg = c.fg_main, bg = c.bg_tab_bar },
-    MiniTablineHidden = { fg = c.fg_dim, bg = c.bg_tab_other },
+    MiniTablineHidden = { fg = c.fg_main, bg = c.bg_dim },
     MiniTablineModifiedCurrent = { fg = c.warning, bg = c.bg_tab_current, bold = true },
     MiniTablineModifiedVisible = { fg = c.warning, bg = c.bg_tab_bar },
-    MiniTablineModifiedHidden = { fg = c.warning, bg = c.bg_tab_other },
+    MiniTablineModifiedHidden = { fg = c.warning, bg = c.bg_dim },
     MiniTablineFill = { bg = c.bg_tab_bar },
     MiniTablineTabpagesection = { fg = c.fg_main, bg = c.bg_active, bold = true },
 
@@ -143,15 +143,13 @@ return function(c, opts)
     MiniNotifyTitle = { fg = c.fg_main, bg = c.bg_popup, bold = true },
 
     -- git
-    MiniGitExampleTitle = { fg = c.fg_main, bold = true },
-    MiniGitExampleTop = { fg = c.fg_added_intense },
-    MiniGitExampleBot = { fg = c.fg_removed_intense },
+    MiniGit = { fg = c.fg_dim },
+    MiniGitBuffer = { fg = c.accent_0 },
+    MiniGitCommandDone = { fg = c.info },
+    MiniGitCommandSplit = { fg = c.fg_dim },
+    MiniGitUpdated = { fg = c.info },
 
     -- trailspace
     MiniTrailspace = { bg = c.bg_space_err },
-
-    -- sessions
-    MiniSessionsDirectory = { fg = c.accent_0 },
-    MiniSessionsName = { fg = c.fg_main },
   }
 end

@@ -25,7 +25,7 @@ return function(c, opts)
     NoiceFormatLevelOff = { fg = c.fg_dim },
     NoiceFormatLevelTrace = { fg = c.fg_dim },
     NoiceFormatLevelWarn = { fg = c.warning },
-    NoiceFormatProgressDone = { fg = c.accent_0, bg = c.bg_active },
+    NoiceFormatProgressDone = { fg = c.fg_main, bg = c.bg_active },
     NoiceFormatProgressTodo = { fg = c.border, bg = c.bg_active },
     NoiceFormatTitle = { fg = c.fg_main, bold = true },
     NoiceLspProgressClient = { fg = c.name },

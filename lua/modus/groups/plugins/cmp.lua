@@ -3,15 +3,12 @@
 -- modus-themes-completion-match-N colours.
 return function(c, opts)
   local hl = {
-    CmpDocumentation = { fg = c.fg_main, bg = c.bg_popup },
-    CmpDocumentationBorder = { fg = c.border, bg = c.bg_popup },
     CmpItemAbbr = { fg = c.fg_main },
     CmpItemAbbrDeprecated = { fg = c.fg_dim, strikethrough = true },
     CmpItemAbbrMatch = { fg = c.fg_completion_match_0, bold = true },
     CmpItemAbbrMatchFuzzy = { fg = c.fg_completion_match_1, bold = true },
     CmpItemKind = { fg = c.fg_alt },
     CmpItemMenu = { fg = c.fg_dim },
-    CmpGhostText = { fg = c.fg_dim },
   }
 
   local kinds = {

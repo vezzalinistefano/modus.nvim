@@ -1,13 +1,19 @@
 -- oil.nvim
--- Directory names use accent-0; pending operations mirror the modus diff
--- foregrounds; cursorline mirrors `bg-completion'.
+-- Group names verified against stevearc/oil.nvim (lua/oil/**). Directory names
+-- use accent-0; pending operations mirror the modus diff foregrounds.
 return function(c, opts)
   return {
+    Oil = { fg = c.fg_main, bg = c.bg_main },
+    OilEmpty = { fg = c.fg_dim },
+    OilEnter = { fg = c.fg_dim },
     OilHidden = { fg = c.fg_dim },
     OilDir = { fg = c.accent_0 },
     OilDirIcon = { fg = c.accent_0 },
+    OilDirHidden = { fg = c.fg_dim },
     OilSocket = { fg = c.accent_2 },
+    OilSocketHidden = { fg = c.fg_dim },
     OilFile = { fg = c.fg_main },
+    OilFileHidden = { fg = c.fg_dim },
     OilCreate = { fg = c.fg_added_intense },
     OilDelete = { fg = c.fg_removed_intense },
     OilMove = { fg = c.fg_changed_intense },
@@ -18,22 +24,15 @@ return function(c, opts)
     OilTrash = { fg = c.err },
     OilTrashSourcePath = { fg = c.fg_dim },
     OilLink = { fg = c.fg_link_symbolic },
+    OilLinkHidden = { fg = c.fg_dim },
     OilLinkTarget = { fg = c.fg_dim },
+    OilLinkTargetHidden = { fg = c.fg_dim },
     OilOrphanLink = { fg = c.warning },
+    OilOrphanLinkHidden = { fg = c.fg_dim },
     OilOrphanLinkTarget = { fg = c.fg_dim },
-    OilPermission = { fg = c.fg_dim },
-    OilPermissionRead = { fg = c.prose_done },
-    OilPermissionWrite = { fg = c.warning },
-    OilPermissionExecute = { fg = c.accent_1 },
-    OilCursor = { fg = c.cursor, bg = c.fg_main },
-    OilCursorLine = { bg = c.bg_completion },
-    OilCursorLineNr = { fg = c.fg_line_number_active, bg = c.bg_completion },
-    OilEntry = { fg = c.fg_main },
-    OilColumn = { fg = c.fg_dim },
-    OilColumnPadding = { fg = c.fg_dim },
-    OilColumnSign = { fg = c.fg_dim },
-    OilColumnIcon = { fg = c.fg_dim },
-    OilColumnType = { fg = c.type },
-    OilColumnMeta = { fg = c.fg_dim },
+    OilOrphanLinkTargetHidden = { fg = c.fg_dim },
+    OilMutationComplete = { fg = c.info },
+    OilPreviewCursor = { fg = c.cursor, bg = c.fg_main },
+    OilVtext = { fg = c.fg_dim },
   }
 end

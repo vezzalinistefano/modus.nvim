@@ -32,6 +32,11 @@ return function(c, opts)
     LazyTaskOutput = { fg = c.fg_main },
     LazyUrl = { fg = c.fg_link, underline = true, sp = c.underline_link },
     LazyValue = { fg = c.fg_main },
-    LazyBorder = { fg = c.border, bg = c.bg_popup },
+    LazyError = { fg = c.err },
+    LazyWarning = { fg = c.warning },
+    LazyInfo = { fg = c.info },
+    LazyReasonRequire = { fg = c.variable },
+    LazyBold = { bold = true },
+    LazyItalic = { italic = true },
   }
 end

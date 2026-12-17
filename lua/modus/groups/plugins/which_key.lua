@@ -7,7 +7,6 @@ return function(c, opts)
     WhichKeyGroup = { fg = c.keyword },
     WhichKeyDesc = { fg = c.fg_main },
     WhichKeySeparator = { fg = c.fg_dim },
-    WhichKeyFloat = { bg = c.bg_popup },
     WhichKeyBorder = { fg = c.border, bg = c.bg_popup },
     WhichKeyValue = { fg = c.fg_dim },
     WhichKeyTitle = { fg = c.fg_main, bg = c.bg_popup, bold = true },

@@ -18,7 +18,7 @@ return function(c, opts)
     TelescopePreviewBorder = { fg = c.border, bg = c.bg_popup },
     TelescopePreviewTitle = { fg = c.fg_main, bg = c.bg_popup, bold = true },
     TelescopeSelection = { bg = c.bg_completion, fg = c.fg_main },
-    TelescopeSelectionCaret = { fg = c.fg_prompt, bg = c.bg_completion },
+    TelescopeSelectionCaret = { fg = c.fg_main, bg = c.bg_completion, bold = true },
     TelescopeMultiSelection = { fg = c.bg_popup, bg = c.accent_1 },
     TelescopeMultiIcon = { fg = c.accent_1 },
     TelescopeMatching = { fg = c.fg_search_static, bg = c.bg_search_static },
@@ -31,6 +31,7 @@ return function(c, opts)
     TelescopeResultsDiffDelete = { fg = c.fg_removed, bg = c.bg_removed },
     TelescopeResultsDiffUntracked = { fg = c.fg_dim },
     TelescopeResultsClass = { fg = c.type },
+    TelescopeResultsConstant = { fg = c.constant },
     TelescopeResultsField = { fg = c.property },
     TelescopeResultsFunction = { fg = c.fnname },
     TelescopeResultsMethod = { fg = c.fnname },
@@ -40,8 +41,7 @@ return function(c, opts)
     TelescopeResultsStruct = { fg = c.type },
     TelescopeResultsVariable = { fg = c.variable },
     TelescopeResultsSpecialComment = { fg = c.docstring },
-    TelescopeResultsDirectory = { fg = c.accent_0 },
-    TelescopeResultsFileIcon = { fg = c.fg_main },
+    TelescopePreviewDirectory = { fg = c.accent_0 },
     TelescopeResultsLineNr = { fg = c.fg_line_number_inactive },
   }
 end
